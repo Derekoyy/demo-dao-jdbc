@@ -3,9 +3,7 @@ package model.application;
 import model.dao.DaoFactory;
 import model.dao.DepartmentDao;
 import model.entities.Department;
-import model.entities.Seller;
 
-import java.util.Date;
 import java.util.List;
 
 public class Program2 {
@@ -26,5 +24,10 @@ public class Program2 {
         department = new Department (null, "Food");
         departmentDao.insert(department);
         System.out.println("Inserted! New ID = " + department.getId());
+
+        System.out.println("\n=== TEST 4: department update =====");
+        department = departmentDao.findById(1);
+        department.setName("Marketing");
+        departmentDao.update(department);
     }
 }
