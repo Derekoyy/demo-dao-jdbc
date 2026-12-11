@@ -5,6 +5,7 @@ import model.dao.DepartmentDao;
 import model.entities.Department;
 import model.entities.Seller;
 
+import java.util.Date;
 import java.util.List;
 
 public class Program2 {
@@ -20,5 +21,10 @@ public class Program2 {
         for (Department obj : list) {
             System.out.println(obj);
         }
+
+        System.out.println("\n=== TEST 3: department insert =====");
+        department = new Department (null, "Food");
+        departmentDao.insert(department);
+        System.out.println("Inserted! New ID = " + department.getId());
     }
 }
